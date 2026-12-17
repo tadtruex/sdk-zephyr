@@ -142,9 +142,12 @@ static int ws2812_strip_update_rgb(const struct device *dev, struct led_rgb *pix
 			uint8_t pixel;
 
 			switch (cfg->color_mapping[j]) {
-			/* White channel is not supported by LED strip API. */
+			/* White channel support must be enabled in config. */
 			case LED_COLOR_ID_WHITE:
 				pixel = 0;
+				#ifdef CONFIG_LED_STRIP_RGBW
+				pixel = pixels[i].w;
+				#endif				
 				break;
 			case LED_COLOR_ID_RED:
 				pixel = pixels[i].r;

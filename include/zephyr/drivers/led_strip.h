@@ -51,6 +51,10 @@ struct led_rgb {
 	 */
 	uint8_t scratch;
 #endif
+#ifdef CONFIG_LED_STRIP_RGBW
+        /** White channel */ 
+        uint8_t w;
+#endif
 	/** Red channel */
 	uint8_t r;
 	/** Green channel */
